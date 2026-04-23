@@ -11,6 +11,9 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
 
+app.get('/', (req, res) => {
+  res.json({ message: 'Grievance System Backend Live hai!' });
+});  
 app.use('/api', require('./routes/auth'));
 app.use('/api', require('./routes/grievances'));
 
