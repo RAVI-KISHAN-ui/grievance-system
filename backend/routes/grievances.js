@@ -3,7 +3,6 @@ const router = express.Router();
 const Grievance = require('../models/Grievance');
 const auth = require('../middleware/auth');
 
-// POST /api/grievances
 router.post('/grievances', auth, async (req, res) => {
   try {
     const g = new Grievance({ ...req.body, student: req.student.id });
@@ -12,7 +11,6 @@ router.post('/grievances', auth, async (req, res) => {
   } catch { res.status(500).json({ msg: 'Server error' }); }
 });
 
-// GET /api/grievances (with search)
 router.get('/grievances', auth, async (req, res) => {
   try {
     const filter = { student: req.student.id };
@@ -23,7 +21,6 @@ router.get('/grievances', auth, async (req, res) => {
   } catch { res.status(500).json({ msg: 'Server error' }); }
 });
 
-// GET /api/grievances/:id
 router.get('/grievances/:id', auth, async (req, res) => {
   try {
     const g = await Grievance.findById(req.params.id);
@@ -32,7 +29,6 @@ router.get('/grievances/:id', auth, async (req, res) => {
   } catch { res.status(500).json({ msg: 'Server error' }); }
 });
 
-// PUT /api/grievances/:id
 router.put('/grievances/:id', auth, async (req, res) => {
   try {
     const g = await Grievance.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -40,7 +36,6 @@ router.put('/grievances/:id', auth, async (req, res) => {
   } catch { res.status(500).json({ msg: 'Server error' }); }
 });
 
-// DELETE /api/grievances/:id
 router.delete('/grievances/:id', auth, async (req, res) => {
   try {
     await Grievance.findByIdAndDelete(req.params.id);
