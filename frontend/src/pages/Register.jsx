@@ -9,7 +9,7 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/register', form);
+      await axios.post('https://grievance-system-tgau.onrender.com/api/register', form);
       alert('Registered! Ab login karo');
       navigate('/');
     } catch (err) {
